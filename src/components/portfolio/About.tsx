@@ -1,4 +1,5 @@
 import { Reveal, RevealStagger, RevealItem } from "./Reveal";
+import { ScrambleText } from "./ScrambleText";
 
 export const About = () => {
   return (
@@ -7,7 +8,7 @@ export const About = () => {
       <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-16 items-start">
           <Reveal className="lg:col-span-4">
-            <div className="text-xs uppercase tracking-[0.3em] text-plum mb-6">01 — About</div>
+            <div className="text-xs uppercase tracking-[0.3em] text-plum mb-6"><ScrambleText text="01 — About" /></div>
             <h2 className="font-serif text-5xl md:text-6xl leading-[1.05]">
               Building <em className="text-gradient">intelligent</em> systems with{" "}
               <em className="text-gradient">intent</em>.
