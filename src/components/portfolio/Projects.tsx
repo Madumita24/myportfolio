@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { TiltCard } from "./TiltCard";
+import { Reveal, RevealStagger, RevealItem } from "./Reveal";
 
 const projects = [
   {
@@ -38,19 +39,21 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section id="projects" className="relative py-32 bg-gradient-soft">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="mb-20 max-w-3xl">
+    <section id="projects" className="relative py-32">
+      <div className="absolute inset-0 bg-background/70 backdrop-blur-xl pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
+        <Reveal className="mb-20 max-w-3xl">
           <div className="text-xs uppercase tracking-[0.3em] text-plum mb-4">03 — Selected Work</div>
           <h2 className="font-serif text-5xl md:text-7xl leading-[1.02]">
             Projects that <em className="text-gradient">ship</em>, learn,<br /> and <em className="text-gradient">improve</em>.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="space-y-6">
+        <RevealStagger className="space-y-6" stagger={0.15}>
           {projects.map((p) => (
-            <TiltCard key={p.n} className="rounded-3xl">
-            <article className="group relative grid md:grid-cols-12 gap-6 p-8 md:p-10 rounded-3xl bg-background border border-border/60 hover:border-lavender shadow-card hover:shadow-elegant transition-smooth">
+            <RevealItem key={p.n} y={60}>
+            <TiltCard className="rounded-3xl">
+            <article className="group relative grid md:grid-cols-12 gap-6 p-8 md:p-10 rounded-3xl bg-background/85 backdrop-blur border border-border/60 hover:border-lavender shadow-card hover:shadow-elegant transition-smooth">
               <div className="md:col-span-2">
                 <div className="font-serif text-5xl text-plum/40 group-hover:text-plum transition-smooth">
                   {p.n}
@@ -75,8 +78,9 @@ export const Projects = () => {
               </div>
             </article>
             </TiltCard>
+            </RevealItem>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   );

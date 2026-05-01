@@ -1,6 +1,5 @@
 import portrait from "@/assets/portrait.png";
 import { ArrowDown, Sparkles } from "lucide-react";
-import { NeuralSphere } from "./NeuralSphere";
 import { useEffect, useRef } from "react";
 
 export const Hero = () => {
@@ -20,9 +19,7 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section id="top" className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-gradient-hero">
-      <NeuralSphere />
-
+    <section id="top" className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-gradient-hero/30">
       <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-blush/40 blur-3xl animate-pulse-glow pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-primary-glow/20 blur-3xl animate-pulse-glow pointer-events-none" style={{ animationDelay: "4s" }} />
 
