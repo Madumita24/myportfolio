@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, Moon, Sun } from "lucide-react";
+import { Download, Moon, Sun, Compass } from "lucide-react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -75,6 +75,14 @@ export const Nav = () => {
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("tour:start"))}
+            className="relative w-9 h-9 rounded-full flex items-center justify-center hover:bg-blush/20 dark:hover:bg-lavender/10 transition-smooth text-muted-foreground hover:text-foreground"
+            aria-label="Start guided tour"
+            title="Guided tour"
+          >
+            <Compass className="w-4 h-4" />
+          </button>
           <ThemeToggle />
           <a
             href="/Madumita_Karthikeyan_Resume.pdf"
