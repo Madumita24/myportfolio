@@ -1,13 +1,30 @@
 import portrait from "@/assets/portrait.png";
 import { ArrowDown, Sparkles } from "lucide-react";
+import { NeuralSphere } from "./NeuralSphere";
+import { useEffect, useRef } from "react";
 
 export const Hero = () => {
+  const portraitRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handle = (e: MouseEvent) => {
+      const el = portraitRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+      const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+      el.style.transform = `perspective(1200px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    };
+    window.addEventListener("mousemove", handle);
+    return () => window.removeEventListener("mousemove", handle);
+  }, []);
+
   return (
     <section id="top" className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-gradient-hero">
-      {/* decorative blobs */}
-      <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-blush/40 blur-3xl animate-pulse-glow" />
-      <div className="absolute top-40 -right-32 w-[30rem] h-[30rem] rounded-full bg-lavender/30 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
-      <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-primary-glow/20 blur-3xl animate-pulse-glow" style={{ animationDelay: "4s" }} />
+      <NeuralSphere />
+
+      <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-blush/40 blur-3xl animate-pulse-glow pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-primary-glow/20 blur-3xl animate-pulse-glow pointer-events-none" style={{ animationDelay: "4s" }} />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 animate-fade-up">
@@ -30,10 +47,10 @@ export const Hero = () => {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-primary text-primary-foreground font-medium shadow-elegant hover:shadow-glow transition-smooth hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-primary text-primary-foreground font-medium shadow-elegant hover:shadow-glow transition-smooth hover:-translate-y-0.5"
             >
               Explore my work
-              <ArrowDown className="w-4 h-4" />
+              <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
             </a>
             <a
               href="#contact"
@@ -62,7 +79,11 @@ export const Hero = () => {
         </div>
 
         <div className="lg:col-span-5 relative animate-fade-up" style={{ animationDelay: "0.2s" }}>
-          <div className="relative">
+          <div
+            ref={portraitRef}
+            className="relative transition-transform duration-200 ease-out will-change-transform"
+            style={{ transformStyle: "preserve-3d" }}
+          >
             <div className="absolute inset-0 bg-gradient-blush rounded-[3rem] blur-2xl opacity-60 animate-pulse-glow" />
             <div className="relative rounded-[3rem] overflow-hidden border border-background/60 shadow-elegant animate-float">
               <img
@@ -73,18 +94,22 @@ export const Hero = () => {
                 className="w-full h-auto"
               />
             </div>
-            {/* floating chips */}
-            <div className="absolute -left-6 top-10 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow">
+            <div className="absolute -left-6 top-10 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow" style={{ transform: "translateZ(40px)" }}>
               <span className="text-plum">⚡</span> PyTorch · LangChain
             </div>
-            <div className="absolute -right-4 bottom-20 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow" style={{ animationDelay: "1.5s" }}>
+            <div className="absolute -right-4 bottom-20 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow" style={{ animationDelay: "1.5s", transform: "translateZ(60px)" }}>
               <span className="text-plum">☁</span> AWS · Docker
             </div>
-            <div className="absolute -bottom-4 left-10 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow" style={{ animationDelay: "3s" }}>
+            <div className="absolute -bottom-4 left-10 px-4 py-2 rounded-2xl bg-background/90 backdrop-blur border border-border shadow-card text-sm font-medium animate-float-slow" style={{ animationDelay: "3s", transform: "translateZ(50px)" }}>
               <span className="text-plum">✦</span> RAG · Multi-Agent LLMs
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-plum/60 text-xs uppercase tracking-[0.3em] animate-pulse-glow">
+        Scroll
+        <ArrowDown className="w-4 h-4 animate-float" />
       </div>
     </section>
   );

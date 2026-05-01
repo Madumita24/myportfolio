@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { TiltCard } from "./TiltCard";
 
 const projects = [
   {
@@ -48,10 +49,8 @@ export const Projects = () => {
 
         <div className="space-y-6">
           {projects.map((p) => (
-            <article
-              key={p.n}
-              className="group relative grid md:grid-cols-12 gap-6 p-8 md:p-10 rounded-3xl bg-background border border-border/60 hover:border-lavender shadow-card hover:shadow-elegant transition-smooth"
-            >
+            <TiltCard key={p.n} className="rounded-3xl">
+            <article className="group relative grid md:grid-cols-12 gap-6 p-8 md:p-10 rounded-3xl bg-background border border-border/60 hover:border-lavender shadow-card hover:shadow-elegant transition-smooth">
               <div className="md:col-span-2">
                 <div className="font-serif text-5xl text-plum/40 group-hover:text-plum transition-smooth">
                   {p.n}
@@ -75,6 +74,7 @@ export const Projects = () => {
                 <ArrowUpRight className="hidden md:block w-6 h-6 text-plum/40 group-hover:text-plum group-hover:rotate-12 transition-smooth mt-auto" />
               </div>
             </article>
+            </TiltCard>
           ))}
         </div>
       </div>
