@@ -1,4 +1,5 @@
 import { Award, GraduationCap, ShieldCheck } from "lucide-react";
+import { RevealStagger, RevealItem } from "./Reveal";
 
 const education = [
   {
@@ -25,11 +26,12 @@ const certs = [
 
 export const Credentials = () => {
   return (
-    <section className="relative py-32 bg-gradient-soft">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-3 gap-6">
+    <section className="relative py-32">
+      <div className="absolute inset-0 bg-background/70 backdrop-blur-xl pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
+        <RevealStagger className="grid lg:grid-cols-3 gap-6" stagger={0.15}>
           {/* Honor */}
-          <div className="p-8 rounded-3xl bg-gradient-primary text-primary-foreground shadow-elegant relative overflow-hidden">
+          <RevealItem className="p-8 rounded-3xl bg-gradient-primary text-primary-foreground shadow-elegant relative overflow-hidden hover:-translate-y-2 transition-smooth">
             <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary-glow/40 blur-2xl" />
             <Award className="w-8 h-8 mb-6 opacity-80" />
             <div className="text-xs uppercase tracking-[0.3em] opacity-80 mb-3">Honor</div>
@@ -39,10 +41,10 @@ export const Credentials = () => {
             <p className="text-sm opacity-80">
               Spring 2026 · School of Computing and Augmented Intelligence, Arizona State University.
             </p>
-          </div>
+          </RevealItem>
 
           {/* Education */}
-          <div className="p-8 rounded-3xl bg-background border border-border/60 shadow-card">
+          <RevealItem className="p-8 rounded-3xl bg-background/85 backdrop-blur border border-border/60 shadow-card hover:-translate-y-2 hover:shadow-elegant transition-smooth">
             <GraduationCap className="w-8 h-8 mb-6 text-plum" />
             <div className="text-xs uppercase tracking-[0.3em] text-plum mb-3">Education</div>
             <div className="space-y-6">
@@ -54,10 +56,10 @@ export const Credentials = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </RevealItem>
 
           {/* Certifications */}
-          <div className="p-8 rounded-3xl bg-background border border-border/60 shadow-card">
+          <RevealItem className="p-8 rounded-3xl bg-background/85 backdrop-blur border border-border/60 shadow-card hover:-translate-y-2 hover:shadow-elegant transition-smooth">
             <ShieldCheck className="w-8 h-8 mb-6 text-plum" />
             <div className="text-xs uppercase tracking-[0.3em] text-plum mb-3">Certifications</div>
             <ul className="space-y-4">
@@ -68,8 +70,8 @@ export const Credentials = () => {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealStagger>
       </div>
     </section>
   );

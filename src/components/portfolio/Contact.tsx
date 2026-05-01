@@ -1,11 +1,12 @@
 import { Mail, Phone, Github, Linkedin, ArrowUpRight, Download } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 export const Contact = () => {
   return (
     <section id="contact" className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-hero opacity-60" />
+      <div className="absolute inset-0 bg-gradient-hero opacity-40" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60rem] h-[60rem] rounded-full bg-blush/20 blur-3xl" />
-      <div className="relative max-w-5xl mx-auto px-6 lg:px-10 text-center">
+      <Reveal className="relative max-w-5xl mx-auto px-6 lg:px-10 text-center">
         <div className="text-xs uppercase tracking-[0.3em] text-plum mb-6">05 — Let's Connect</div>
         <h2 className="font-serif text-6xl md:text-8xl leading-[0.95] mb-8">
           Let's build something
@@ -46,7 +47,7 @@ export const Contact = () => {
             <Github className="w-4 h-4 text-plum" /> GitHub
           </a>
         </div>
-      </div>
+      </Reveal>
 
       <footer className="relative mt-24 pt-10 border-t border-border/40">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">

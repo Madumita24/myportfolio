@@ -1,3 +1,5 @@
+import { Reveal, RevealStagger, RevealItem } from "./Reveal";
+
 const items = [
   {
     role: "Research Aide",
@@ -34,19 +36,20 @@ const items = [
 export const Experience = () => {
   return (
     <section id="experience" className="relative py-32">
-      <div className="max-w-6xl mx-auto px-6 lg:px-10">
-        <div className="mb-20 flex items-end justify-between flex-wrap gap-6">
+      <div className="absolute inset-0 bg-background/65 backdrop-blur-xl pointer-events-none" />
+      <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
+        <Reveal className="mb-20 flex items-end justify-between flex-wrap gap-6">
           <div>
             <div className="text-xs uppercase tracking-[0.3em] text-plum mb-4">04 — Experience</div>
             <h2 className="font-serif text-5xl md:text-6xl leading-[1.05]">
               A <em className="text-gradient">timeline</em> of curiosity.
             </h2>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="relative pl-8 md:pl-12 border-l border-dashed border-lavender/60">
+        <RevealStagger className="relative pl-8 md:pl-12 border-l border-dashed border-lavender/60" stagger={0.18}>
           {items.map((item, i) => (
-            <div key={i} className="relative pb-14 last:pb-0">
+            <RevealItem key={i} className="relative pb-14 last:pb-0">
               <div className="absolute -left-[42px] md:-left-[54px] top-1 w-5 h-5 rounded-full bg-gradient-primary shadow-glow ring-4 ring-background" />
               <div className="text-xs uppercase tracking-widest text-plum mb-2">{item.date}</div>
               <h3 className="font-serif text-3xl">{item.role}</h3>
@@ -59,9 +62,9 @@ export const Experience = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   );
