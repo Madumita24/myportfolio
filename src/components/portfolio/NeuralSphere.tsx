@@ -47,7 +47,6 @@ const Blob = () => {
   return (
     <Float speed={1.4} rotationIntensity={0.4} floatIntensity={1.2}>
       <Sphere ref={ref} args={[1.4, 128, 128]}>
-        {/* @ts-expect-error drei types */}
         <MeshDistortMaterial
           color="#9b72cf"
           attach="material"
