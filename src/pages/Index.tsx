@@ -6,10 +6,12 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Experience } from "@/components/portfolio/Experience";
 import { Credentials } from "@/components/portfolio/Credentials";
 import { Contact } from "@/components/portfolio/Contact";
+import { Cursor } from "@/components/portfolio/Cursor";
 
 const Index = () => {
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <Cursor />
       <Nav />
       <Hero />
       <About />
