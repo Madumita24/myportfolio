@@ -7,10 +7,12 @@ import { Experience } from "@/components/portfolio/Experience";
 import { Credentials } from "@/components/portfolio/Credentials";
 import { Contact } from "@/components/portfolio/Contact";
 import { Cursor } from "@/components/portfolio/Cursor";
+import { SceneBackground } from "@/components/portfolio/SceneBackground";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+      <SceneBackground />
       <Cursor />
       <Nav />
       <Hero />
